@@ -1,0 +1,4 @@
+# Cozy Check-In
+
+Pixel-art wellbeing tracker for a cloud computing case study.
+

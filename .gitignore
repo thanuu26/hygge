@@ -1,0 +1,91 @@
+
+# Python virtual environment
+venv/
+.venv/
+env/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# AWS credentials
+.aws/
+credentials
+config
+
+# IDE files
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+
+# Backup files
+*.bak
+*~
+
+# Temporary files
+*.tmp
+
+# Model artifacts (ignore if generated locally)
+# Uncomment if you don't want to upload trained models
+# *.pkl
+# *.joblib
+
+backend/.env
+test_postgres.py
+migrate_sqlite_to_postgres.py
+inspect_sqlite.py
+
+
+# Environment variables and secrets
+.env
+.env.*
+**/.env
+**/.env.*
+
+# Python virtual environments
+venv/
+.venv/
+**/venv/
+**/.venv/
+
+# Python temporary files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local databases and backups
+*.db
+*.sqlite
+*.sqlite3
+*.db-*
+*.sqlite-*
+
+# Local configuration
+.DS_Store
+Thumbs.db
+
+# Temporary migration/testing scripts
+test_postgres.py
+inspect_sqlite.py
+migrate_sqlite_to_postgres.py
+
+README_ACCOUNT_SETUP.txt
+backend/student_data_filled.csv
+backend/student_lifestyle_dataset.csv
+backend/procfile
