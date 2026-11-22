@@ -1058,7 +1058,7 @@ function askApi(payload){
     .then(function(r){clearTimeout(to);return normalize(r)}).catch(function(e){clearTimeout(to);throw e});
 }
 function askGeminiFeedback(payload){
-  var feedbackUrl=settings.api.replace(/\/predict\/?$/,'/feedback');
+  var feedbackUrl=API_BASE+'/feedback';
 
   return fetch(feedbackUrl,{
     method:'POST',
