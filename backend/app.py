@@ -20,9 +20,18 @@ app.config["SQLALCHEMY_DATABASE_URI"] = os.getenv(
     "DATABASE_URL", f"sqlite:///{(BASE_DIR / 'cozy_checkin.db').as_posix()}"
 )
 # Render-style PostgreSQL URLs may use postgres://; SQLAlchemy expects postgresql://.
-if app.config["SQLALCHEMY_DATABASE_URI"].startswith("postgres://"):
-    app.config["SQLALCHEMY_DATABASE_URI"] = app.config["SQLALCHEMY_DATABASE_URI"].replace("postgres://", "postgresql://", 1)
-app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
+database_url = app.config["SQLALCHEMY_DATABASE_URI"]
+
+if database_url.startswith("postgres://"):
+    database_url = database_url.replace(
+        "postgres://", "postgresql+psycopg://", 1
+    )
+elif database_url.startswith("postgresql://"):
+    database_url = database_url.replace(
+        "postgresql://", "postgresql+psycopg://", 1
+    )
+
+app.config["SQLALCHEMY_DATABASE_URI"] = database_url
 app.config["SECRET_KEY"] = os.getenv("FLASK_SECRET_KEY", "")
 db = SQLAlchemy(app)
 CORS(app, resources={r"/*": {"origins": os.getenv("CORS_ORIGINS", "*").split(",")}})

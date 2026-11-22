@@ -357,7 +357,7 @@ summary{cursor:pointer;font-weight:700;font-size:20px;padding:4px 0}
 (function(){
 'use strict';
 var $=function(s,r){return (r||document).querySelector(s)};
-var API_BASE='http://127.0.0.1:5000';
+var API_BASE='https://hygge-backend-h9k1.onrender.com';
 var authToken=sessionStorage.getItem('hygge.authToken')||'';
 var authUser=null,authMode='login';
 function authFetch(path,options){
